@@ -52,12 +52,18 @@
   # the radio after a straight minute without the gateway.
   launchd.daemons.wifi-watchdog = {
     script = ''
-      route=$(/sbin/route -n get default 2>/dev/null) || exit 0
-      [ "$(echo "$route" | /usr/bin/awk '/interface:/{print $2}')" = en1 ] || exit 0
-      gw=$(echo "$route" | /usr/bin/awk '/gateway:/{print $2}')
       count_file=/var/run/wifi-watchdog.count
-      if /sbin/ping -c 3 -t 5 -q "$gw" >/dev/null 2>&1; then
-        rm -f "$count_file"; exit 0
+      route=$(/sbin/route -n get default 2>/dev/null)
+      if [ -n "$route" ]; then
+        [ "$(echo "$route" | /usr/bin/awk '/interface:/{print $2}')" = en1 ] || exit 0
+        gw=$(echo "$route" | /usr/bin/awk '/gateway:/{print $2}')
+        if /sbin/ping -c 3 -t 5 -q "$gw" >/dev/null 2>&1; then
+          rm -f "$count_file"; exit 0
+        fi
+      else
+        # No default route at all: DHCP lost the lease ("no server", 2026-11-22
+        # 18:00 to 11-23 13:03). Treat it as down instead of exiting.
+        gw=none
       fi
       n=$(( $(cat "$count_file" 2>/dev/null || echo 0) + 1 ))
       if [ "$n" -lt 3 ]; then echo "$n" > "$count_file"; exit 0; fi
