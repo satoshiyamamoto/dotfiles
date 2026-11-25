@@ -11,12 +11,3 @@ copy-env = """
 cp {{ primary_worktree_path }}/.env* {{ worktree_path }}/ 2>/dev/null || true
 [ -f {{ worktree_path }}/.envrc ] && direnv allow {{ worktree_path }} || true
 """
-
-[post-remove]
-merge-claude-sessions = """
-worktree=$HOME/.claude/projects/$(printf %s {{ worktree_path }} | sed 's/[^a-zA-Z0-9]/-/g')
-primary=$HOME/.claude/projects/$(printf %s {{ primary_worktree_path }} | sed 's/[^a-zA-Z0-9]/-/g')
-[ -d "$worktree" ] && [ "$worktree" != "$primary" ] || exit 0
-mkdir -p "$primary"
-find "$worktree" -maxdepth 1 -name '*.jsonl' -exec cp -n {} "$primary/" \\;
-"""
