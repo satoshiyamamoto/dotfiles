@@ -145,7 +145,7 @@
   "enabledPlugins": {
     "apple-notes@apple-notes-mcp": true,
     "aws-core@claude-plugins-official": false,
-    "cc-plugin-you-should-know@builtin": true,
+    "cc-plugin-you-should-know@builtin": false,
     "code-review@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true,
     "commit-commands@claude-plugins-official": true,
