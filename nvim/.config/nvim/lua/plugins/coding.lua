@@ -50,6 +50,8 @@ return {
         },
       },
       global_keymaps_prefix = "<Leader>R",
+      -- Pick the env per launch with `KULALA_ENV=stg nvim`; unset or empty keeps kulala's own "default".
+      default_env = vim.env.KULALA_ENV,
       -- kulala's own `kulala_http` grammar makes the value in `@var = ...` mandatory and errors on
       -- the empty placeholders these files use; leave highlighting to nvim-treesitter's `http`.
       -- Requests go through kulala-core and don't need it. The LSP is built on it, so it goes too.
