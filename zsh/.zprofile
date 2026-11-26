@@ -28,6 +28,8 @@ path=(
   /usr/local/{,s}bin(N)
   /{,s}bin(N)
   $path
+  # Last, so nix-provided tools win over Mason's copies of the same name.
+  $HOME/.local/share/nvim/mason/bin(N)
 )
 
 ## Homebrew
