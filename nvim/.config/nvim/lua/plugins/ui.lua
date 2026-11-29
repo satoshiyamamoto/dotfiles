@@ -83,7 +83,14 @@ return {
     keys = {
       { "<Leader>xx", "<Cmd>Trouble diagnostics toggle<CR>", desc = "Diagnostics (Trouble)" },
       { "<Leader>xX", "<Cmd>Trouble diagnostics toggle filter.buf=0<CR>", desc = "Buffer Diagnostics (Trouble)" },
-      { "<Leader>cs", "<Cmd>Trouble symbols toggle<CR>", desc = "Symbols (Trouble)" },
+      {
+        "<Leader>cs",
+        function()
+          local markdown = require("trouble.sources.markdown")
+          require("trouble").toggle(markdown.matches(vim.api.nvim_get_current_buf()) and "markdown_toc" or "symbols")
+        end,
+        desc = "Symbols / Markdown TOC (Trouble)",
+      },
       {
         "<Leader>cl",
         "<Cmd>Trouble lsp toggle focus=false win.position=right<CR>",
