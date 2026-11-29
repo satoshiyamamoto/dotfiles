@@ -112,22 +112,6 @@ return {
   },
 
   {
-    "catgoose/nvim-colorizer.lua",
-    event = { "BufReadPre", "BufNewFile" },
-    opts = {
-      filetypes = {
-        css = { css = true, tailwind = true },
-        html = { css = true, tailwind = true },
-        javascript = {},
-        javascriptreact = { tailwind = true },
-        scss = { css = true, tailwind = true },
-        typescript = {},
-        typescriptreact = { tailwind = true },
-      },
-    },
-  },
-
-  {
     "folke/todo-comments.nvim",
     event = { "BufReadPost", "BufNewFile" },
     opts = {},
@@ -148,10 +132,5 @@ return {
       { "h", mode = "c" },
     },
     build = "git restore doc/tags-ja",
-  },
-
-  {
-    "dstein64/vim-startuptime",
-    cmd = "StartupTime",
   },
 }

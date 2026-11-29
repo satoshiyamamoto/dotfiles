@@ -43,3 +43,19 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
     end
   end,
 })
+
+-- Native replacements for nvim-colorizer.lua and nvim-ts-autotag.
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(ev)
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    if not client then
+      return
+    end
+    if client:supports_method("textDocument/documentColor", ev.buf) then
+      vim.lsp.document_color.enable(true, { bufnr = ev.buf })
+    end
+    if client:supports_method("textDocument/linkedEditingRange", ev.buf) then
+      vim.lsp.linked_editing_range.enable(true, { client_id = client.id })
+    end
+  end,
+})

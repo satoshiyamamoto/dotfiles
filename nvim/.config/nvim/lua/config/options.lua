@@ -32,3 +32,5 @@ if vim.env.SSH_CONNECTION or vim.env.REX_SESSION then
     },
   }
 end
+
+vim.o.smoothscroll = true

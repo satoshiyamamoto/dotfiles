@@ -90,7 +90,6 @@ return {
     dependencies = {
       { "nvim-treesitter/nvim-treesitter" },
       { "folke/tokyonight.nvim" },
-      { "projekt0n/github-nvim-theme" },
     },
   },
 
@@ -110,12 +109,6 @@ return {
           or get_option(filetype, option)
       end
     end,
-  },
-
-  {
-    "windwp/nvim-ts-autotag",
-    event = { "BufReadPost", "BufNewFile" },
-    opts = {},
   },
 
   {

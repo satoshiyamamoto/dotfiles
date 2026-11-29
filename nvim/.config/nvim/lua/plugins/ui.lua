@@ -177,32 +177,6 @@ return {
 
   -- Themes
   {
-    "projekt0n/github-nvim-theme",
-    version = "v1.*",
-    enabled = false,
-    lazy = false,
-    priority = 1000,
-    config = function()
-      require("github-theme").setup({
-        options = {
-          modules = {
-            notify = false,
-          },
-          styles = {
-            functions = "italic",
-          },
-          transparent = true,
-        },
-      })
-      vim.cmd("colorscheme github_dark_high_contrast")
-      vim.api.nvim_set_hl(0, "VertSplit", { fg = "#161b22" })
-      vim.api.nvim_set_hl(0, "WinSeparator", { fg = "#161b22" })
-      vim.api.nvim_set_hl(0, "@property.json", { fg = "#6bc46d" })
-      vim.api.nvim_set_hl(0, "@property.json", { fg = "#6bc46d" })
-    end,
-  },
-
-  {
     "folke/tokyonight.nvim",
     lazy = false,
     enabled = true,
@@ -325,7 +299,6 @@ return {
     end,
     dependencies = {
       { "folke/tokyonight.nvim" },
-      { "projekt0n/github-nvim-theme" },
     },
   },
 
@@ -367,18 +340,5 @@ return {
       },
     },
     config = true,
-  },
-
-  {
-    "sphamba/smear-cursor.nvim",
-    enabled = false,
-    event = "VeryLazy",
-    opts = {},
-  },
-
-  {
-    "karb94/neoscroll.nvim",
-    event = "VeryLazy",
-    opts = {},
   },
 }
