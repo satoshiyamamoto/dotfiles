@@ -58,7 +58,10 @@ in
         grok-build
         herdr
         hunk
-        mycli
+        # shortcut: upstream pins pycryptodomex~=3.23.0, nixpkgs has 3.24; drop once nixpkgs relaxes it
+        (mycli.overridePythonAttrs (o: {
+          pythonRelaxDeps = (o.pythonRelaxDeps or [ ]) ++ [ "pycryptodomex" ];
+        }))
       ]
     )
   );
