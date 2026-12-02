@@ -30,7 +30,6 @@
     casks = [
       "chatgpt"
       "claude"
-      "figma"
       "git-credential-manager"
       "google-chrome"
       "google-drive"
@@ -42,7 +41,6 @@
       "syntax-highlight"
       "tradingview"
       "visual-studio-code"
-      "zed"
       "zoom"
     ];
 
