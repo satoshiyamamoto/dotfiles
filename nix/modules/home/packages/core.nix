@@ -20,6 +20,7 @@
         bat-extras.batwatch
         bat-extras.prettybat
         btop
+        chafa
         colordiff
         coreutils
         delta
