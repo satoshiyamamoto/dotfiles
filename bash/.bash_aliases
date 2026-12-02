@@ -4,7 +4,7 @@
 # (Debian's default ~/.bashrc sources ~/.bash_aliases).
 #
 # Three kinds of thing in .zshrc deliberately do not appear here:
-#   - macOS application paths: cisco, tailscale, icat (kitty's own kitten)
+#   - macOS application paths: cisco, tailscale, chafa (kitty graphics format)
 #   - the YSU_IGNORED_ALIASES juggling, which belongs to the zsh you-should-use
 #     plugin and has no bash equivalent, so the eza calls below are bare
 #   - functions and ZLE widgets, which are zsh syntax

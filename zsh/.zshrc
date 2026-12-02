@@ -169,6 +169,7 @@ zle -N tmux-sessions
 #
 # Aliases
 #
+alias chafa='chafa --format=kitty'
 alias cisco='/opt/cisco/secureclient/bin/vpn'
 alias cp='cp -i'
 alias curl='curl --silent'
@@ -210,7 +211,6 @@ alias gst='git status'
 alias gsta='git stash'
 alias gsw='git switch'
 alias gwt='git worktree'
-alias icat='chafa --format=kitty'
 alias k='kubectl'
 alias kaf='kubectl apply --filename'
 alias kcat='docker run --interactive --rm --platform linux/amd64 edenhill/kcat:1.7.1'
