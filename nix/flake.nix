@@ -1,26 +1,10 @@
 {
   description = "nix-darwin and home-manager configurations for satoshiyamamoto/dotfiles";
 
-  # Kenya is the only x86_64 Mac here and nixpkgs 26.11 refuses that platform
-  # outright -- importing it at all throws "Nixpkgs 26.11 has dropped support
-  # for x86_64-darwin", so no per-package override can save it. Hence a second
-  # pair of inputs pinned to 26.05, which only warns. That pin expires with
-  # 26.05 on 2026-12-31, by which time Kenya needs a channel bump or a
-  # retirement -- see CLAUDE.md.
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # herdr for Kenya. Its own `packages` output skips x86_64-darwin, but the
-    # shared-nixpkgs overlay builds the tree against the consumer's pkgs, which
-    # is how that host gets it anyway -- see hosts/Kenya.nix. `follows` keeps a
-    # third nixpkgs out of the lock: upstream uses its own only for `lib` and
-    # for a per-system package set that x86_64-darwin never reaches.
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -36,16 +20,6 @@
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    nixpkgs-2605.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
-    nix-darwin-2605 = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
-      inputs.nixpkgs.follows = "nixpkgs-2605";
-    };
-    home-manager-2605 = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs-2605";
-    };
   };
 
   # Keys match `scutil --get LocalHostName` -- not `hostname -s`, which can
@@ -54,9 +28,7 @@
   outputs =
     inputs@{
       home-manager,
-      home-manager-2605,
       nix-darwin,
-      nix-darwin-2605,
       nixpkgs,
       ...
     }:
@@ -108,7 +80,6 @@
       darwinConfigurations = {
         "CA-20040831" = mkDarwin nix-darwin home-manager ./hosts/darwin/CA-20040831.nix;
         "CA-20040386" = mkDarwin nix-darwin home-manager ./hosts/darwin/CA-20040386.nix;
-        "Kenya" = mkDarwin nix-darwin-2605 home-manager-2605 ./hosts/darwin/Kenya.nix;
       };
     };
 }

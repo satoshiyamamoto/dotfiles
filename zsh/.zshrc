@@ -61,7 +61,7 @@ __load_plugins() {
   source "$hm_profile[1]/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
   source "$hm_profile[1]/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
   source "$hm_profile[1]/share/zsh/plugins/you-should-use/you-should-use.plugin.zsh"
-  (( $+commands[atuin] )) && eval "$(atuin init --disable-up-arrow zsh)"
+  eval "$(atuin init --disable-up-arrow zsh)"
   eval "$(direnv hook zsh)"
   eval "$(fzf --zsh)"
   eval "$(mise activate zsh)"
