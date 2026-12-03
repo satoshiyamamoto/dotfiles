@@ -28,6 +28,8 @@
     "Workspace.showsPaneHeaders" = true;
     "Workspace.paneDensity" = "comfortable";
     "Workspace.inactivePaneFadeMode" = "both";
+    "Workspace.inactivePaneContentOpacity" = 0.7;
+    "Workspace.inactivePaneSurfaceOpacity" = 0.7;
     "Workspace.usesStandardInactiveWindowPaneStyles" = true;
     "Workspace.animationStyle" = "natural";
   };
