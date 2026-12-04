@@ -5,12 +5,12 @@
     "Workspace.lightThemeID" = "merino-light";
     "Workspace.darkThemeID" = "custom-91657586-A225-4004-82D6-46482E371DCB";
     "Workspace.darkUsesExtendedThemePalette" = true;
-    "Workspace.interfaceStyle" = "useTheme";
+    "Workspace.interfaceStyle" = "blendTheme";
     "Workspace.usesPaneGlass" = true;
     "Workspace.experiments.isAdvancedAppearanceEnabled" = true;
     "Workspace.usesAdvancedCustomization" = true;
     "Workspace.windowBlurPercent" = 100;
-    "Workspace.windowTransparencyPercent" = 15;
+    "Workspace.windowTransparencyPercent" = 20;
     "Workspace.terminalUsesDisplayP3" = true;
     "Workspace.terminalUseThemePalette" = false;
     "Workspace.terminalImproveTextContrast" = false;
@@ -33,6 +33,8 @@
     "Workspace.showsActivePaneBorder" = false;
     "Workspace.paneDensity" = "comfortable";
     "Workspace.inactivePaneFadeMode" = "both";
+    "Workspace.inactivePaneContentOpacity" = 1.0;
+    "Workspace.inactivePaneSurfaceOpacity" = 0.8;
     "Workspace.usesStandardInactiveWindowPaneStyles" = true;
     "Workspace.animationStyle" = "natural";
   };
