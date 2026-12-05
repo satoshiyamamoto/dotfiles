@@ -34,7 +34,6 @@
       "google-chrome"
       "google-drive"
       "karabiner-elements"
-      "licecap"
       "notion"
       "qlmarkdown"
       "slack"
@@ -48,16 +47,12 @@
     # mas cleanup, so `cleanup = "uninstall"` skips them.
     masApps = {
       "AdGuard Mini" = 1440147259;
-      GarageBand = 682658836;
       "Hidden Bar" = 1452453066;
-      iMovie = 408981434;
       "JSON Peep" = 1458969831;
       Keynote = 361285480;
-      Kindle = 302584613;
       Noir = 1592917505;
       Numbers = 361304891;
       Pages = 361309726;
-      Speedtest = 1153157709;
       Vimlike = 1584519802;
       Xcode = 497799835;
     };
