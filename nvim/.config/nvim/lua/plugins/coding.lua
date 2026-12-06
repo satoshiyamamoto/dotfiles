@@ -25,30 +25,8 @@ return {
     ft = { "http", "rest" },
     -- Load before session save/restore hooks run
     event = { "SessionLoadPost", "VimLeavePre" },
-    keys = {
-      -- Lazy-load stubs for the keymaps kulala registers globally;
-      -- the rest are only mapped inside http/rest buffers.
-      { "<Leader>Rs", desc = "Send Request" },
-      { "<Leader>Ra", desc = "Send All Requests" },
-      { "<Leader>Rr", desc = "Replay Last Request" },
-      { "<Leader>Ro", desc = "Toggle Kulala" },
-      { "<Leader>Rb", desc = "Open Scratchpad" },
-    },
     opts = {
-      global_keymaps = {
-        ["Open kulala"] = {
-          "<Leader>Ro",
-          function()
-            local ui = require("kulala.ui")
-            if ui.get_kulala_window() then
-              ui.close_kulala_buffer()
-            else
-              require("kulala").open()
-            end
-          end,
-          desc = "Toggle Kulala",
-        },
-      },
+      global_keymaps = true,
       global_keymaps_prefix = "<Leader>R",
       -- Pick the env per launch with `KULALA_ENV=stg nvim`; unset or empty keeps kulala's own "default".
       default_env = vim.env.KULALA_ENV,
@@ -59,6 +37,7 @@ return {
       -- `keymaps = false` is kulala's default, kept explicit.
       lsp = { enable = false, keymaps = false },
       ui = {
+        display_mode = "float",
         -- Show the body in the result panel instead of a path to the temp file
         max_response_size = 10 * 1024 * 1024,
       },
