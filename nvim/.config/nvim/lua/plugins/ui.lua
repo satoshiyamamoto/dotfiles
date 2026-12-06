@@ -1,13 +1,4 @@
-local sidekick_cli_sessions = {}
 local ui_status = { msg_showcmd = "", msg_showmode = "" }
-
-local function sidekick_cli_status()
-  local count = vim.tbl_count(sidekick_cli_sessions)
-  if count == 0 then
-    return ""
-  end
-  return "󱙺 " .. (count > 1 and count or "")
-end
 
 local function refresh_lualine_status()
   if package.loaded.lualine then
@@ -232,17 +223,6 @@ return {
           end)
         end,
       })
-      vim.api.nvim_create_autocmd("User", {
-        group = vim.api.nvim_create_augroup("dotfiles_sidekick_cli_lualine_status", { clear = true }),
-        pattern = { "SidekickCliAttach", "SidekickCliDetach" },
-        callback = function(event)
-          local id = event.data and event.data.id
-          if id then
-            sidekick_cli_sessions[id] = event.match == "SidekickCliAttach" and true or nil
-          end
-          vim.schedule(refresh_lualine_status)
-        end,
-      })
     end,
     opts = function()
       return {
@@ -261,10 +241,6 @@ return {
               color = { fg = "#ff9e64" },
             },
             {
-              sidekick_cli_status,
-              color = function() return "Special" end,
-            },
-            {
               function() return vim.bo.filetype == "http" and vim.g.kulala_selected_env or "" end,
               icon = { "", color = { fg = "#428890" } },
             },
@@ -281,13 +257,7 @@ return {
           },
         },
         inactive_sections = {
-          lualine_x = {
-            {
-              sidekick_cli_status,
-              color = function() return "Special" end,
-            },
-            "location",
-          },
+          lualine_x = { "location" },
         },
       }
     end,
@@ -320,11 +290,6 @@ return {
       options = {
         numbers = function(opts) return opts.raise(opts.ordinal) end,
         offsets = {
-          {
-            filetype = "sidekick_terminal",
-            text = "󱙺  Agent Panel",
-            separator = true,
-          },
           {
             filetype = "snacks_layout_box",
             text = "󰙅  File Explorer",
