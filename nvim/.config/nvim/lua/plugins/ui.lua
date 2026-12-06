@@ -30,22 +30,10 @@ return {
     end,
     opts = {
       dashboard = {},
-      explorer = {},
       image = {},
       indent = {},
       notifier = {},
-      picker = {
-        sources = {
-          explorer = {
-            layout = {
-              layout = {
-                position = "right",
-                width = 30,
-              },
-            },
-          },
-        },
-      },
+      picker = {},
       statuscolumn = {},
     },
     keys = {
@@ -56,7 +44,6 @@ return {
       { "<leader>/", function() Snacks.picker.grep() end, desc = "Grep" },
       { "<leader>:", function() Snacks.picker.command_history() end, desc = "Command History" },
       { "<leader>n", function() Snacks.picker.notifications() end, desc = "Notification History" },
-      { "<leader>e", function() Snacks.explorer() end, desc = "File Explorer" },
       -- Productivity Tools
       { "<Leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
       { "<c-/>", function() Snacks.terminal() end, desc = "Toggle Terminal", mode = { "n", "t" } },
