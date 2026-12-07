@@ -171,6 +171,8 @@ zle -N tmux-sessions
 #
 alias chafa='chafa --format=kitty'
 alias cisco='/opt/cisco/secureclient/bin/vpn'
+alias claudep="CLAUDECODE= MAX_THINKING_TOKENS=0 claude --print --no-session-persistence --model haiku --tools='' --disable-slash-commands --setting-sources='' --system-prompt=''"
+alias codexp='codex exec --ephemeral --skip-git-repo-check --sandbox read-only --ignore-user-config --disable shell_tool --disable apps --disable plugins --disable hooks --config model="gpt-6-luna" --config web_search="disabled" --config model_reasoning_effort="low" 2>/dev/null'
 alias cp='cp -i'
 alias curl='curl --silent'
 alias d='docker'
