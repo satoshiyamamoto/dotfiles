@@ -13,6 +13,7 @@
         argo-workflows
         argocd
         awscli2
+        azure-cli
         docker
         docker-buildx
         docker-compose
