@@ -1,9 +1,3 @@
--- Buffers
-vim.keymap.set("n", "[b", "<Cmd>bprevious<CR>", { desc = "Prev buffer" })
-vim.keymap.set("n", "]b", "<Cmd>bnext<CR>", { desc = "Next buffer" })
-vim.keymap.set("n", "[B", "<Cmd>bfirst<CR>", { desc = "First buffer" })
-vim.keymap.set("n", "]B", "<Cmd>blast<CR>", { desc = "Last buffer" })
-
 -- Search (moved off <C-l> since that now aliases <C-w>l for window nav)
 vim.keymap.set("n", "<Esc>", "<Cmd>nohlsearch<CR><Esc>", { desc = "Clear search highlight" })
 
