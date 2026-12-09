@@ -208,6 +208,7 @@
     }
   },
   "autoCompactWindow": 200000,
+  "awaySummaryEnabled": false,
   "pluginConfigs": {},
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
