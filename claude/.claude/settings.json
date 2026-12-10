@@ -198,14 +198,10 @@
     }
   },
   "language": "japanese",
-  "effortLevel": "high",
   "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    },
-    "claude-sonnet-5-5": {
-      "effortLevel": "low"
-    }
+    "claude-sonnet-5-5": {},
+    "claude-opus-5-5": {},
+    "claude-haiku-5-5": {}
   },
   "autoCompactWindow": 200000,
   "awaySummaryEnabled": false,
