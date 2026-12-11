@@ -19,6 +19,7 @@
         bat-extras.batpipe
         bat-extras.batwatch
         bat-extras.prettybat
+        bitwarden-cli
         btop
         chafa
         colordiff
