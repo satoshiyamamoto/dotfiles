@@ -21,7 +21,22 @@
 
   # macOS gets this from nix-darwin's /etc/zshenv (../darwin/environment.nix).
   # Here it lands in hm-session-vars.sh, which zsh/.zshenv sources.
-  home.sessionVariables.JAVA_HOME = "${pkgs.jdk21.home}";
+  # Nix's glibc cannot load the host's libnss_sss, so UnixSystem.getUsername()
+  # (UserTest) returns null for an LDAP account. Only the JVM gets Nix's sssd
+  # on its library path; a global LD_LIBRARY_PATH would break host binaries.
+  home.sessionVariables.JAVA_HOME =
+    let
+      jdkWithSssd = pkgs.symlinkJoin {
+        name = "${pkgs.jdk21.name}-sssd";
+        paths = [ pkgs.jdk21 ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/lib/openjdk/bin/java \
+            --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pkgs.sssd ]}
+        '';
+      };
+    in
+    "${jdkWithSssd}/lib/openjdk";
 
   # k9s resolves its cache dir through user.Current() unless this is set, and
   # Nix's glibc cannot see an LDAP account (sssd), so k9s exits at startup.
