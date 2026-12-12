@@ -155,6 +155,16 @@ in
     fi
   '';
 
+  # ~/.claude.json mixes state with MCP config, so it cannot be linked; register
+  # once instead. BW_SESSION stays a reference, expanded from the shell that
+  # launches Claude Code, so no token lands in the config.
+  home.activation.bitwardenMcp = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    if ! ${pkgs.claude-code}/bin/claude mcp get bitwarden >/dev/null 2>&1; then
+      run ${pkgs.claude-code}/bin/claude mcp add-json --scope user bitwarden \
+        '{"command":"npx","args":["-y","@bitwarden/mcp-server@2026.7.0"],"env":{"BW_SESSION":"''${BW_SESSION}"}}'
+    fi
+  '';
+
   # bat reads only the compiled ~/.cache/bat, never themes/*.tmTheme
   # directly, so the linked tokyonight themes are unknown until built.
   home.activation.batCache = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
