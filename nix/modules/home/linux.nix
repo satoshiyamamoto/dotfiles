@@ -38,6 +38,12 @@
     in
     "${jdkWithSssd}/lib/openjdk";
 
+  # The Playwright MCP plugin defaults to /opt/google/chrome (a cask on macOS)
+  # and its downloaded Chromium cannot load Nix's glibc. Point it at Nix
+  # Chromium; there is no display here, so run headless.
+  home.sessionVariables.PLAYWRIGHT_MCP_EXECUTABLE_PATH = "${pkgs.chromium}/bin/chromium";
+  home.sessionVariables.PLAYWRIGHT_MCP_HEADLESS = "true";
+
   # k9s resolves its cache dir through user.Current() unless this is set, and
   # Nix's glibc cannot see an LDAP account (sssd), so k9s exits at startup.
   home.sessionVariables.KUBECACHEDIR = "${config.home.homeDirectory}/.kube/cache";
@@ -66,6 +72,7 @@
   # 2.35, and a distribution's git can be older (Ubuntu 22.04 ships 2.34).
   # git-credential-manager is a cask on macOS (../darwin/homebrew.nix).
   home.packages = with pkgs; [
+    chromium
     gcc
     git
     git-credential-manager
