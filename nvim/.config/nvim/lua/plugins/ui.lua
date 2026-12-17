@@ -149,6 +149,17 @@ return {
       spec = {
         { "<leader>o", group = "overseer" },
         { "<leader>R", group = "kulala" },
+        -- Multiple cursors (:help multicursor). Keep descriptions short: which-key sizes its
+        -- columns by the longest row, so a long one collapses the g/z menus into one column.
+        { "Q", desc = "Toggles a multicursor", mode = "n" },
+        { "Q", desc = "Places a cursor on each line", mode = "x" },
+        { "zq", desc = "Places a cursor at {motion}", mode = { "n", "x" } },
+        { "q=", desc = "Toggles 'follow' mode", mode = "n" },
+        { "gQ", desc = "Restores the previous multicursors", mode = "n" },
+        { "g<C-a>", desc = "Inserts an ascending number", mode = "n" },
+        { "]C", desc = "Jump to the [count]'th next cursor", mode = "n" },
+        { "[C", desc = "Jump to the [count]'th previous cursor", mode = "n" },
+        { "<C-l>", desc = "Clears multicursors", mode = "n" },
       },
     },
     keys = {
