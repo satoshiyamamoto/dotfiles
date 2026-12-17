@@ -134,7 +134,7 @@ return {
 
   {
     "stevearc/oil.nvim",
-    cmd = "Oil",
+    lazy = false, -- Load at startup so oil, not the builtin dir plugin, takes over `nvim .`.
     keys = {
       { "-", "<Cmd>Oil<CR>", desc = "Open parent directory (Oil)" },
     },
