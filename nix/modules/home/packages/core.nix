@@ -48,7 +48,7 @@
         nkf
         nmap
         pandoc
-        poppler
+        poppler-utils
         pwgen
         ripgrep
         socat
