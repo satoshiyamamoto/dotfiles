@@ -36,6 +36,7 @@
         gh
         ghq
         glow
+        gnumake
         gnupg
         gping
         htop
