@@ -213,7 +213,8 @@ return {
     "jay-babu/mason-nvim-dap.nvim",
     event = "VeryLazy",
     opts = {
-      automatic_installation = true,
+      -- chrome/node are aliases to js-debug-adapter; their mapped packages (chrome-debug-adapter, node-debug2-adapter) were deprecated upstream and are gone from the registry.
+      automatic_installation = { exclude = { "chrome", "node" } },
       ensure_installed = {
         "codelldb",
         "debugpy",
