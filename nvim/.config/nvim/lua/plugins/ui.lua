@@ -311,4 +311,8 @@ return {
     },
     config = true,
   },
+
+  { "sindrets/diffview.nvim", cmd = { "DiffviewOpen", "DiffviewFileHistory" }, opts = {} },
+
+  { "esmuellert/codediff.nvim", cmd = "CodeDiff", opts = {} },
 }

@@ -47,10 +47,6 @@ return {
   {
     "lewis6991/gitsigns.nvim",
     event = { "BufReadPost", "BufNewFile" },
-    init = function()
-      vim.keymap.set("n", "]c", "<Cmd>Gitsigns next_hunk<CR>", {})
-      vim.keymap.set("n", "[c", "<Cmd>Gitsigns prev_hunk<CR>", {})
-    end,
     opts = {
       current_line_blame = true,
       current_line_blame_opts = {
