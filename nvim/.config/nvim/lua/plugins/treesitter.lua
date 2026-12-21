@@ -267,6 +267,10 @@ return {
       vim.api.nvim_set_hl(0, "markdownLink", { fg = "#00AF5F", bold = true })
       vim.api.nvim_set_hl(0, "markdownUrl", { fg = "#008787", underline = true })
       vim.api.nvim_set_hl(0, "RenderMarkdownLink", { fg = "#008787", underline = true })
+      -- CodeDiff buffers get no render-markdown overlay, so mirror the colors on treesitter captures
+      vim.api.nvim_set_hl(0, "@markup.raw.markdown_inline", { fg = "#FF5F5F", bg = "#303030" })
+      vim.api.nvim_set_hl(0, "@markup.link.label", { link = "markdownLink" })
+      vim.api.nvim_set_hl(0, "@markup.link.url", { link = "markdownUrl" })
       -- Other: hr.color 240
       vim.api.nvim_set_hl(0, "RenderMarkdownDash", { fg = "#585858" })
     end,
