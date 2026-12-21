@@ -51,7 +51,13 @@ return {
       },
     },
     dependencies = {
-      { "mason-org/mason.nvim", opts = {} },
+      {
+        "mason-org/mason.nvim",
+        opts = {
+          -- The first registry wins for same-named packages: pins jdtls, see lua/mason-overrides/jdtls.lua.
+          registries = { "lua:mason-overrides", "github:mason-org/mason-registry" },
+        },
+      },
       { "neovim/nvim-lspconfig" },
     },
   },
