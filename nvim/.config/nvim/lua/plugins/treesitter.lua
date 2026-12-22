@@ -249,30 +249,5 @@ return {
       checkbox = { enabled = false },
       code = { sign = false, disable = { "mermaid" } },
     },
-    config = function(_, opts)
-      require("render-markdown").setup(opts)
-      -- Glow (glamour dark.json) colors
-      -- https://github.com/charmbracelet/glamour/blob/master/styles/dark.json
-
-      -- List
-      vim.api.nvim_set_hl(0, "RenderMarkdownBullet", { link = "Normal" })
-      -- Code: code.color 203/236
-      vim.api.nvim_set_hl(0, "RenderMarkdownCode", { bg = "NONE" })
-      vim.api.nvim_set_hl(0, "RenderMarkdownCodeBorder", { bg = "NONE" })
-      vim.api.nvim_set_hl(0, "RenderMarkdownCodeInline", { fg = "#FF5F5F", bg = "#303030" })
-      -- Table border: terminal foreground (Ghostty TokyoNight foreground)
-      vim.api.nvim_set_hl(0, "RenderMarkdownTableHead", { fg = "#C0CAF5" })
-      vim.api.nvim_set_hl(0, "RenderMarkdownTableRow", { fg = "#C0CAF5" })
-      -- Link: link.color 30 / link_text.color 35
-      vim.api.nvim_set_hl(0, "markdownLink", { fg = "#00AF5F", bold = true })
-      vim.api.nvim_set_hl(0, "markdownUrl", { fg = "#008787", underline = true })
-      vim.api.nvim_set_hl(0, "RenderMarkdownLink", { fg = "#008787", underline = true })
-      -- CodeDiff buffers get no render-markdown overlay, so mirror the colors on treesitter captures
-      vim.api.nvim_set_hl(0, "@markup.raw.markdown_inline", { fg = "#FF5F5F", bg = "#303030" })
-      vim.api.nvim_set_hl(0, "@markup.link.label", { link = "markdownLink" })
-      vim.api.nvim_set_hl(0, "@markup.link.url", { link = "markdownUrl" })
-      -- Other: hr.color 240
-      vim.api.nvim_set_hl(0, "RenderMarkdownDash", { fg = "#585858" })
-    end,
   },
 }

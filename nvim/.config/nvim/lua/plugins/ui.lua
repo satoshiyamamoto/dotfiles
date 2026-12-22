@@ -197,15 +197,46 @@ return {
           hl.LspHoverBorder = { fg = colors.border_highlight, bg = colors.bg }
           hl.BlinkCmpMenu.bg = colors.bg
           hl.BlinkCmpDoc.bg = colors.bg
+          hl.VertSplit = { fg = "#000000" }
+          hl.WinSeparator = { fg = "#000000" }
+          hl["@property.json"] = { fg = "#7aa2f7" }
+          hl["@property.yaml"] = { fg = "#f7768e" }
+          hl["@property.gotmpl"] = { fg = "#f7768e" }
+          hl.CursorLineNr = { fg = "#737AA2" }
+          -- Markdown colors matching the Glow (glamour dark.json) theme:
+          -- https://github.com/charmbracelet/glamour/blob/master/styles/dark.json
+          -- Global rather than a window namespace: CodeDiff revision buffers have no filetype, so the
+          -- markdown ftplugin never runs there. Set here so tokyonight re-applies them on :colorscheme.
+          hl["@markup.heading.markdown"] = { link = "Normal" } -- fallback for table header cells
+          hl["@markup.heading.1.markdown"] = { fg = "#FFFF87", bg = "#5F5FFF", bold = true }
+          for level = 2, 5 do
+            hl["@markup.heading." .. level .. ".markdown"] = { fg = "#00AFFF", bold = true }
+          end
+          hl["@markup.heading.6.markdown"] = { fg = "#00AF5F" }
+          hl["@markup.list.markdown"] = { link = "Normal" }
+          hl["@markup.raw.block.markdown"] = { fg = "#C4C4C4" }
+          hl["@markup.raw.markdown_inline"] = { fg = "#FF5F5F", bg = "#303030" }
+          hl.markdownLink = { fg = "#00AF5F", bold = true }
+          hl.markdownUrl = { fg = "#008787", underline = true }
+          hl["@markup.link.label"] = { link = "markdownLink" }
+          hl["@markup.link.url"] = { link = "markdownUrl" }
+          -- render-markdown.nvim overlays (it is lazy-loaded, and tokyonight resets its groups on :colorscheme)
+          hl.RenderMarkdownBullet = { link = "Normal" }
+          -- Code: code.color 203/236
+          -- nocombine keeps these non-empty: a bare bg = "NONE" counts as unset, so render-markdown's
+          -- default=true link (a visible bg) would win when it loads.
+          hl.RenderMarkdownCode = { bg = "NONE", nocombine = true }
+          hl.RenderMarkdownCodeBorder = { bg = "NONE", nocombine = true }
+          hl.RenderMarkdownCodeInline = { link = "@markup.raw.markdown_inline" }
+          -- Table border: terminal foreground (Ghostty TokyoNight foreground)
+          hl.RenderMarkdownTableHead = { fg = "#C0CAF5" }
+          hl.RenderMarkdownTableRow = { fg = "#C0CAF5" }
+          hl.RenderMarkdownLink = { link = "markdownUrl" }
+          -- Other: hr.color 240
+          hl.RenderMarkdownDash = { fg = "#585858" }
         end,
       })
       vim.cmd("colorscheme tokyonight")
-      vim.api.nvim_set_hl(0, "VertSplit", { fg = "#000000" })
-      vim.api.nvim_set_hl(0, "WinSeparator", { fg = "#000000" })
-      vim.api.nvim_set_hl(0, "@property.json", { fg = "#7aa2f7" })
-      vim.api.nvim_set_hl(0, "@property.yaml", { fg = "#f7768e" })
-      vim.api.nvim_set_hl(0, "@property.gotmpl", { fg = "#f7768e" })
-      vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#737AA2" })
     end,
   },
 
