@@ -132,28 +132,24 @@
     "command": "wt list statusline --format=claude-code"
   },
   "enabledPlugins": {
+    "agent-skills@addy-agent-skills": true,
     "apple-notes@apple-notes-mcp": true,
-    "aws-core@claude-plugins-official": false,
     "cc-plugin-you-should-know@builtin": false,
-    "code-review@claude-plugins-official": true,
-    "code-simplifier@claude-plugins-official": true,
-    "commit-commands@claude-plugins-official": true,
-    "context7@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true,
-    "gopls-lsp@claude-plugins-official": true,
+    "imessage@synced": false,
+    "jdtls-lsp@synced": true,
+    "laravel-boost@synced": false,
+    "learning-output-style@synced": false,
+    "linear@synced": false,
+    "lua-lsp@synced": true,
     "mattpocock-skills@claude-plugins-official": true,
     "ponytail@ponytail": true,
+    "pyright-lsp@synced": true,
     "satoshiyamamoto-skills@satoshiyamamoto": true,
     "serena@synced": false,
-    "worktrunk@worktrunk": true,
-    "agent-skills@addy-agent-skills": true,
-    "terraform@synced": false,
     "supabase@synced": false,
-    "linear@synced": false,
-    "laravel-boost@synced": false,
     "telegram@synced": false,
-    "imessage@synced": false,
-    "learning-output-style@synced": false
+    "terraform@synced": false,
+    "worktrunk@worktrunk": true
   },
   "extraKnownMarketplaces": {
     "addy-agent-skills": {
@@ -194,7 +190,6 @@
     "claude-haiku-5-5": {}
   },
   "autoCompactWindow": 200000,
-  "awaySummaryEnabled": false,
   "pluginConfigs": {},
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
