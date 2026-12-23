@@ -1,4 +1,4 @@
-theme = "auto"
+theme = "tokyo-night"
 mode = "auto"
 vcs = "git"
 watch = false
