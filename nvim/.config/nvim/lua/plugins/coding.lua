@@ -54,6 +54,24 @@ return {
         virt_text_pos = "eol",
       },
       current_line_blame_formatter = " <author>, <author_time:%R> - <summary>",
+      on_attach = function(bufnr)
+        -- In diff windows keep the diff's own hunk motion: CodeDiff draws its diff without
+        -- 'diff', so ask it first; Diffview and :diffthis use Neovim's native motion.
+        local function nav(key, dir)
+          vim.keymap.set("n", key, function()
+            if package.loaded["codediff"] and require("codediff")[dir .. "_hunk"]() then
+              return
+            end
+            if vim.wo.diff then
+              vim.cmd.normal({ vim.v.count1 .. key, bang = true })
+            else
+              require("gitsigns").nav_hunk(dir)
+            end
+          end, { buffer = bufnr, desc = "Gitsigns " .. dir .. " hunk" })
+        end
+        nav("]c", "next")
+        nav("[c", "prev")
+      end,
     },
   },
 
