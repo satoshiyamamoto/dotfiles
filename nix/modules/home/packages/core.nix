@@ -71,7 +71,7 @@
         wget
         worktrunk
         yazi
-        yq
+        yq-go
         zoxide
         zsh-autosuggestions
         zsh-powerlevel10k
