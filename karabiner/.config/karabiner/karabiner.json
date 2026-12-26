@@ -40,6 +40,25 @@
                                 "type": "basic"
                             }
                         ]
+                    },
+                    {
+                        "description": "Rex: Control+Return を右クリックにする（コンテキストメニュー）",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": ["^com\\.superlogical\\.rex$"],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "return_or_enter",
+                                    "modifiers": { "mandatory": ["control"] }
+                                },
+                                "to": [{ "pointing_button": "button2" }],
+                                "type": "basic"
+                            }
+                        ]
                     }
                 ]
             },
