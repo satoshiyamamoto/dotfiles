@@ -167,6 +167,27 @@ tmux-sessions() {
 }
 zle -N tmux-sessions
 
+# Fill a Bitwarden password into the command line (no Enter, nothing on the clipboard)
+bw-fill() {
+  local id pw
+  # Without a session bw prompts for the master password and crashes when cancelled
+  if [[ -z "$BW_SESSION" ]]; then
+    zle -M 'bw: locked. Run: export BW_SESSION=$(bw unlock --raw)'
+    return
+  fi
+  # Names are not unique, so pick by id. Columns: name, user, id, uri, has-totp, note, updated;
+  # the preview shows user, password, TOTP etc. (fetched on demand by bw, so no secrets in argv or the list)
+  id=$(bw --nointeraction list items | jq -r '.[] | select(.login.password != null) | [.name, (.login.username // ""), .id, (.login.uris[0].uri // ""), (if .login.totp then 1 else 0 end), (((.notes // "") | split("\n")[0]) // "" | gsub("\t"; " ")), .revisionDate[:10]] | @tsv' \
+    | fzf --height=40% --reverse --prompt="> " --delimiter=$'\t' --with-nth=1 \
+      --preview='printf "user: %s\npass: %s\nuri:  %s\nnote: %s\nupd:  %s\n" {2} "$(bw --nointeraction get password {3})" {4} {6} {7}; [[ {5} == 1 ]] && printf "totp: %s\n" "$(bw --nointeraction get totp {3})"' \
+      --preview-window=right:50%:hidden --bind='alt-p:toggle-preview' | cut -f3)
+  zle reset-prompt
+  [[ -z "$id" ]] && return
+  pw=$(bw --nointeraction get password "$id") && LBUFFER+="$pw"
+}
+zle -N bw-fill
+bindkey '^\' bw-fill          # ctrl+\ for Bitwarden (Rex sends it for ctrl+shift+b)
+
 #
 # Aliases
 #
