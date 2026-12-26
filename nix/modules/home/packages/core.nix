@@ -53,7 +53,7 @@
         pwgen
         ripgrep
         socat
-        sourceHighlight
+        source-highlight
         starship
         stow
         tldr
