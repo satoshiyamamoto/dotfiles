@@ -18,6 +18,41 @@ return {
       if vim.env.TERM_PROGRAM == "rex" or vim.env.TERM_PROGRAM == "herdr" then
         vim.env.SNACKS_GHOSTTY = vim.env.SNACKS_GHOSTTY or "true"
       end
+
+      -- :Hunk [targets...] -> `hunk diff --watch`; while its float is alive, reload that session instead.
+      local term
+      vim.api.nvim_create_user_command("Hunk", function(c)
+        local root = Snacks.git.get_root()
+        if term and term.buf and vim.api.nvim_buf_is_valid(term.buf) then
+          local cmd = vim.list_extend({ "hunk", "session", "reload", "--repo", root, "--", "diff" }, c.fargs)
+          vim.system(cmd, { text = true }, function(out)
+            if out.code ~= 0 then
+              vim.schedule(function() Snacks.notify.error(out.stderr, { title = "hunk" }) end)
+            end
+          end)
+          term:show()
+        else
+          term = Snacks.terminal(
+            vim.list_extend({ "hunk", "diff", "--watch" }, c.fargs),
+            { cwd = root, win = { style = "lazygit" } }
+          )
+        end
+      end, {
+        nargs = "*",
+        desc = "hunk diff in a float",
+        complete = function(lead)
+          local refs = vim.fn.systemlist({
+            "git",
+            "for-each-ref",
+            "--format=%(refname:short)",
+            "refs/heads",
+            "refs/remotes",
+            "refs/tags",
+          })
+          vim.list_extend(refs, { "--staged", "HEAD" })
+          return vim.tbl_filter(function(r) return vim.startswith(r, lead) end, refs)
+        end,
+      })
     end,
     opts = {
       dashboard = {},
@@ -37,6 +72,8 @@ return {
       { "<leader>n", function() Snacks.picker.notifications() end, desc = "Notification History" },
       -- Productivity Tools
       { "<Leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
+      { "<Leader>gd", "<Cmd>Hunk origin/main<CR>", desc = "Hunk diff vs origin/main" },
+      { "<Leader>gD", ":Hunk ", desc = "Hunk diff (type ref)" },
       { "<c-/>", function() Snacks.terminal() end, desc = "Toggle Terminal", mode = { "n", "t" } },
       { "<c-_>", function() Snacks.terminal() end, desc = "Toggle Terminal", mode = { "n", "t" } },
     },
