@@ -242,8 +242,8 @@ return {
           hl.CursorLineNr = { fg = "#737AA2" }
           -- Markdown colors matching the Glow (glamour dark.json) theme:
           -- https://github.com/charmbracelet/glamour/blob/master/styles/dark.json
-          -- Global rather than a window namespace: CodeDiff revision buffers have no filetype, so the
-          -- markdown ftplugin never runs there. Set here so tokyonight re-applies them on :colorscheme.
+          -- Global so they apply at startup (render-markdown is lazy-loaded, so colors set in its
+          -- config would be missing until a markdown file opens) and tokyonight re-applies them on :colorscheme.
           hl["@markup.heading.markdown"] = { link = "Normal" } -- fallback for table header cells
           hl["@markup.heading.1.markdown"] = { fg = "#FFFF87", bg = "#5F5FFF", bold = true }
           for level = 2, 5 do
@@ -379,8 +379,4 @@ return {
     },
     config = true,
   },
-
-  { "sindrets/diffview.nvim", cmd = { "DiffviewOpen", "DiffviewFileHistory" }, opts = {} },
-
-  { "esmuellert/codediff.nvim", cmd = "CodeDiff", opts = {} },
 }

@@ -4,8 +4,7 @@ vim.b.snacks_indent = false
 vim.opt_local.number = false
 vim.opt_local.relativenumber = false
 
--- Only the window-local text color lives here; the @markup.* colors are global in ui.lua
--- so CodeDiff revision buffers (no filetype, so no ftplugin) get them too.
+-- Only the window-local text color lives here; the @markup.* colors are global in ui.lua.
 
 local ns = vim.api.nvim_create_namespace("markdown_normal")
 -- Text: document.color 252
