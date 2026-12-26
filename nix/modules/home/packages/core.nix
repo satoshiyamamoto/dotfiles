@@ -42,7 +42,14 @@
         htop
         imagemagick
         jq
-        lazygit
+        # shortcut: nixpkgs lags upstream (0.68.0); drop when nixpkgs reaches 0.69.0.
+        (lazygit.overrideAttrs (old: rec {
+          version = "0.69.0";
+          src = old.src.override {
+            tag = "v${version}";
+            hash = "sha256-/Q3rI0vrPCjG4s8tEGkwrOjGQ/816LqpPdVGRKhTEV8=";
+          };
+        }))
         mise
         mosh
         neovim
