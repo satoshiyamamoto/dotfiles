@@ -28,5 +28,5 @@ rex.bind("ctrl+b>7", "client.tab.goto", { index = 7 })
 rex.bind("ctrl+b>8", "client.tab.goto", { index = 8 })
 rex.bind("ctrl+b>9", "client.tab.goto", { index = 9 })
 
--- Bitwarden fill: zsh binds ctrl+\ to bw-fill (zsh/.zshrc).
+-- Bitwarden item id: zsh binds ctrl+\ to bw-id (zsh/.zshrc).
 rex.bind("ctrl+shift+b", "pane.send_key", { key = "ctrl+\\" })
