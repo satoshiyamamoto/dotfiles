@@ -87,6 +87,8 @@ return {
       query = {
         [""] = "rainbow-delimiters",
         lua = "rainbow-blocks",
+        -- upstream vim query uses the old "dictionnary" node (renamed in the current parser); skip until fixed
+        vim = "disabled",
       },
       priority = {
         [""] = 110,
