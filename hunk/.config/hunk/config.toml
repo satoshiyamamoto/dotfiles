@@ -12,7 +12,8 @@ hunk_headers = true
 copy_decorations = false
 cursor_line = "row"
 
-# lazygit only: hide the context-line rail (▌), which hunk draws with lineNumberFg.
+# lazygit and git pager: hide the context-line rail (▌), which hunk draws with lineNumberFg.
+# Context-line numbers vanish with it; added/removed ones keep their own colors.
 [themes.tokyo-night-norail]
 base = "tokyo-night"
 label = "Tokyo Night (no rail)"

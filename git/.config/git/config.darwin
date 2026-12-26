@@ -1,6 +1,6 @@
 [core]
   editor = nvim
-  pager = hunk pager
+  pager = hunk pager --theme tokyo-night-norail
   whitespace = cr-at-eol
 
 # hunk's pager parses ANSI-coloured input in quadratic time, so an unbounded

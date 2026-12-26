@@ -1,7 +1,12 @@
 [core]
   editor = vim
-  pager = LESSCHARSET=utf-8 less --quit-if-one-screen --no-init
+  pager = hunk pager --theme tokyo-night-norail
   whitespace = cr-at-eol
+
+# hunk's pager parses ANSI-coloured input in quadratic time, so an unbounded
+# `git log` on a large history stalls; log alone falls back to less.
+[pager]
+  log = LESSCHARSET=utf-8 less -R --no-init
 
 [diff]
   colorMoved = dimmed-zebra
