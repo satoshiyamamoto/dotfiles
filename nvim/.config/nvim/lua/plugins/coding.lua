@@ -126,4 +126,10 @@ return {
     },
     build = "git restore doc/tags-ja",
   },
+  {
+    "vim-jp/nvimdoc-ja",
+    keys = {
+      { "h", mode = "c" },
+    },
+  },
 }
