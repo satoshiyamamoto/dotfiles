@@ -18,3 +18,7 @@ cursor_line = "row"
 base = "tokyo-night"
 label = "Tokyo Night (no rail)"
 lineNumberFg = "#1a1b26"
+
+# git pager and lazygit run `hunk pager`: no menu bar there, keep it for standalone hunk.
+[pager]
+menu_bar = false
