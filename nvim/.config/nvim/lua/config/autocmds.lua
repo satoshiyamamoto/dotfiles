@@ -16,14 +16,25 @@ vim.api.nvim_create_autocmd("LspProgress", {
     if type(value) ~= "table" or not value.kind then
       return
     end
+
     local done = value.kind == "end"
-    vim.api.nvim_echo({ { value.message or (done and "Done" or value.title or "Working...") } }, false, {
+    local message = vim.trim(value.message or "")
+    if not done and message == "" then
+      message = vim.trim(value.title or "")
+    end
+    local silent = message == "" or message:lower():gsub("^100%%%s*", ""):match("^done[.!]?$") ~= nil
+    if silent and not done then
+      return
+    end
+
+    -- An empty completion clears native progress without drawing a message.
+    vim.api.nvim_echo(silent and {} or { { message } }, false, {
       id = ("lsp.%d.%s"):format(ev.data.client_id, ev.data.params.token),
       kind = "progress",
       source = "vim.lsp",
-      title = value.title,
+      title = not silent and value.title or nil,
       status = done and "success" or "running",
-      percent = done and 100 or value.percentage,
+      percent = not silent and (done and 100 or value.percentage) or nil,
     })
   end,
 })
