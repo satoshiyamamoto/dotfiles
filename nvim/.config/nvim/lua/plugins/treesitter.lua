@@ -222,12 +222,12 @@ return {
         { desc = "Previous class end" }
       )
 
-      -- Repeat with ; and , (also integrates f/F/t/T)
-      vim.keymap.set({ "n", "x", "o" }, ";", repeat_move.repeat_last_move_next, { desc = "Repeat last move" })
+      -- Use Vim's same-direction and opposite-direction repeat for motions.
+      vim.keymap.set({ "n", "x", "o" }, ";", repeat_move.repeat_last_move, { desc = "Repeat last move" })
       vim.keymap.set(
         { "n", "x", "o" },
         ",",
-        repeat_move.repeat_last_move_previous,
+        repeat_move.repeat_last_move_opposite,
         { desc = "Repeat last move (reverse)" }
       )
       vim.keymap.set({ "n", "x", "o" }, "f", repeat_move.builtin_f_expr, { expr = true })
