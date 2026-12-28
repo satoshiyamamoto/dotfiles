@@ -23,7 +23,7 @@ return {
         jsonc = { "prettier", "biome", stop_after_first = true },
         lua = { "stylua" },
         proto = { "buf" },
-        python = { "ruff_format" },
+        python = { "ruff_organize_imports", "ruff_format" },
         rust = { "rustfmt" },
         sql = { "sqlfluff" },
         typescript = { "prettier", "biome", stop_after_first = true },
