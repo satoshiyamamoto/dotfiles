@@ -36,4 +36,29 @@
 
   nixpkgs.config.allowUnfreePredicate =
     pkg: builtins.elem (lib.getName pkg) (import ../../lib/unfree.nix);
+
+  # gfxstream 0.1.2's MacNative.m fails with -Wincompatible-pointer-types on the
+  # current Apple clang (colima -> krunkit -> libkrun-efi -> rutabaga_gfx).
+  # Drop once nixpkgs fixes it.
+  nixpkgs.overlays = [
+    (final: prev: {
+      gfxstream = prev.gfxstream.overrideAttrs (old: {
+        env = (old.env or { }) // {
+          NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+        };
+      });
+      # unit-geom-Envelope fails in checkPhase on the current darwin toolchain.
+      geos = prev.geos.overrideAttrs { doCheck = false; };
+      # romkatv_libgit2 is private to gitstatus (its only callPackage), so patch it there.
+      gitstatus = prev.gitstatus.override {
+        callPackage =
+          path: args:
+          (prev.callPackage path args).overrideAttrs (old: {
+            env = (old.env or { }) // {
+              NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+            };
+          });
+      };
+    })
+  ];
 }
