@@ -4,31 +4,32 @@ git:
       command: hunk pager --no-line-numbers --theme tokyo-night-norail
 gui:
   nerdFontsVersion: "3"
+  # theme, not darkTheme: inside Neovim, snacks.nvim overrides these with the colorscheme colors.
   theme:
     activeBorderColor:
-      - "#ff9e64"
+      - "#769ff0"
       - "bold"
     inactiveBorderColor:
-      - "#27a1b9"
+      - "#787c99"
     searchingActiveBorderColor:
-      - "#ff9e64"
+      - "#e0af68"
       - "bold"
     optionsTextColor:
-      - "#7aa2f7"
+      - "#769ff0"
     selectedLineBgColor:
-      - "#283457"
+      - "#2c354b"
     cherryPickedCommitFgColor:
-      - "#7aa2f7"
+      - "#769ff0"
     cherryPickedCommitBgColor:
-      - "#bb9af7"
+      - "#394260"
     markedBaseCommitFgColor:
-      - "#7aa2f7"
+      - "#1a1b26"
     markedBaseCommitBgColor:
       - "#e0af68"
     unstagedChangesColor:
-      - "#db4b4b"
+      - "#6183bb"
     defaultFgColor:
-      - "#c0caf5"
+      - "#a9b1d6"
 notARepository: quit
 customCommands:
   - key: <c-g>
